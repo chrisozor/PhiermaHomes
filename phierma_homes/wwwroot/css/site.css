@@ -1,0 +1,56 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* 🔹 SMALL SCREENS (PHONES) — KEEP IN 1 ROW */
+@media (max-width: 595px) {
+        .search-bar {
+            width: 80% !important;
+            padding: 12px !important;
+        }
+
+        .search-bar .d-flex {
+            padding: 10px !important;
+            gap: 6px !important;
+        }
+
+        .search-bar input {
+            margin-top: 9px !important;
+            height: 34px !important;
+            font-size: 13px !important;
+        }
+
+        .search-bar button {
+            height: 34px !important;
+            font-size: 13px !important;
+            padding: 0 14px !important;
+            margin-top: 9px !important;
+        }
+
+        .description-text {
+            margin-top: 10px; /* space above */
+            width: 96% !important; /* make it narrower than full width */
+            margin-left: auto;
+            margin-right: auto; /* center it */
+        }
+}
+

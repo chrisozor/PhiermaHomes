@@ -1,0 +1,234 @@
+﻿@model phierma_homes.Models.UserViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Admin Portal";
+}
+
+<style>
+    .input-flat {
+    height: 50px;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    }
+
+    .input-flat:focus {
+    border-color: #FBB040;
+    outline: none !important;
+    box-shadow: none !important;
+    }
+
+    .edit-icons a {
+    color: #6c757d;
+    font-size: 1.3rem;
+    transition: color 0.2s ease;
+    margin-left: 20px; /* space between icons */
+    }
+
+    .edit-icons a:first-child {
+    margin-left: 0; /* no margin for the first icon */
+    }
+
+    .edit-icons a:hover {
+    color: #a71f24; /* brown on hover */
+    }
+
+</style>
+
+<div class="">
+
+    <div class="container mt-4" style="max-width: 800px; margin-bottom: 20px ">
+        <h4 class="mb-4 fw-bold">
+            @(Model.User.Id > 0 ? "Edit User" : "User Registration")
+        </h4>
+        <form asp-controller="User" asp-action="@(Model.User.Id > 0 ? "EditUser" : "Users")" method="post" enctype="multipart/form-data">
+
+            <input asp-for="User.Id" id="email"  class="form-control input-flat" hidden/>
+
+            <div class="row g-3">
+                <!-- Full Name -->
+                <div class="col-md-6">
+                    <label for="name" class="form-label fw-semibold">Full Name</label>
+                    <input asp-for="User.Name" id="name" type="text" class="form-control input-flat" placeholder="Enter your name" required/>
+                </div>
+
+
+                <!-- Email -->
+                <div class="col-md-6">
+                    <label for="email" class="form-label fw-semibold">Email</label>
+                    <input asp-for="User.Email" id="email" type="email" class="form-control input-flat" placeholder="Enter email" required />
+                </div>
+
+                <!-- Password -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <input asp-for="User.Password" type="password" class="form-control input-flat" id="passwordInput"
+                               placeholder="Enter password" required/>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Confirm Password</label>
+                    <div class="input-group">
+                        <input asp-for="User.ConfirmPassword" type="password" class="form-control input-flat" id="confirmPasswordInput"
+                               placeholder="Confirm password" required/>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                    <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                    <input asp-for="User.Phone" id="phone" type="text" class="form-control input-flat" placeholder="Enter phone number" required/>
+                </div>
+
+                <!-- Address -->
+                <div class="col-md-6">
+                    <label for="add" class="form-label fw-semibold">Address</label>
+                    <input asp-for="User.Address" id="add" type="text" class="form-control input-flat" placeholder="Enter address" required/>
+                </div>
+
+                <!-- Description with Counter -->
+                <div class="col-12">
+                    <label for="des" class="form-label fw-semibold d-flex justify-content-between">
+                        <span>Description</span>
+                        <small id="charCount" class="text-muted">100 characters remaining</small>
+                    </label>
+                    <textarea asp-for="User.Description" id="des" class="form-control input-flat" rows="4" maxlength="100" placeholder="Enter description" required></textarea>
+                </div>
+
+                <!-- Role -->
+                <div class="col-md-6">
+                    <label for="role" class="form-label fw-semibold">Role</label>
+@*                     <input asp-for="User.Role" id="role" type="text" class="form-control input-flat" placeholder="Enter role" required/>
+ *@                    <select asp-for="User.Role" class="form-select input-flat" required>
+                        <option value="">Select Role</option>
+                        <option value="0">Inputter</option>
+                        <option value="1">Admin</option>
+                    </select>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="col-md-6">
+                    <label for="imageUpload" class="form-label fw-semibold">Upload Image</label>
+                    <input asp-for="User.ImageFile" id="imageUpload" type="file" class="form-control input-flat" accept="image/*" onchange="previewImage(event)" required/>
+                    <div id="imagePreview" class="mt-2 border"
+                    style="width: 100px; height: 100px; overflow: hidden; border-radius: 4px;">
+                        <!-- Preview will appear here -->
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="mt-4 text-end">
+@*                 <button type="submit" class="btn fw-bold px-4 py-2"
+                        style="background-color:#FBB040; color:white; border-radius:0;">
+                    @(Model.User.Id > 0 ? "Update" : "Submit")
+                </button> *@
+
+                @if (Model.User.Id > 0)
+                {
+                    <button type="submit" class="btn fw-bold px-4 py-2"
+                            style="background-color:#FBB040; color:white; border-radius:0;">
+                        Update
+                    </button>
+                }
+                else{
+                    <button type="submit" class="btn fw-bold px-4 py-2"
+                            style="background-color:#FBB040; color:white; border-radius:0;">
+                        @(Model.User.Id > 0 ? "Update" : "Submit")
+                    </button>
+
+                }
+            </div>
+        </form>
+    </div>
+
+
+    <!-- Two Cards Section -->
+    <div class="container card-row" style="margin-bottom: 50px">
+        <div class="row justify-content-center g-4">
+
+            <h4 class="mb-4 text-center" style="margin-top: 90px">Meet The Team:</h4>
+
+            @foreach (var user in Model.UsersList)
+            {
+                <div class="col-md-4">
+                    <div class="card position-relative">
+                        <!-- Image wrapper with relative positioning -->
+                        <div class="position-relative">
+                            <img src="@(string.IsNullOrEmpty(user.ImagePath) ? "/images/default-user.jpg" : user.ImagePath)"
+                                 class="card-img-top"
+                                 alt="image"
+                                 style="height: 300px; object-fit: cover;">
+                        </div>
+
+                        <div class="card-body text-center" style="height: 125px">
+                            <h5 class="card-title">@user.Name</h5>
+                            <p class="card-text">
+                                @user.Description
+                            </p>
+                        </div>
+
+                        <div class="card-footer bg-white border-top py-2">
+                            <div class="row text-center">
+                                <p><b>Email: </b>@user.Email</p>
+                            </div>
+                        </div>
+                        <div class="edit d-flex justify-content-end align-items-center border-top"
+                             style="background-color: #f8f9fa; padding: 15px">
+                            <div class="edit-icons d-flex ">
+                                <a asp-controller="User" asp-action="EditUser" asp-route-id="@user.Id" title="Edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a asp-controller="User" asp-action="DeleteUser" asp-route-id="@user.Id" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Image preview logic
+    function previewImage(event) {
+        const preview = document.getElementById('imagePreview');
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                preview.innerHTML = `<img src="${e.target.result}"
+                    style="width:100%; height:100%; object-fit:cover;" />`;
+            };
+            reader.readAsDataURL(file);
+        } else {
+            preview.innerHTML = '';
+        }
+    }
+
+
+        // ✅ Character counter logic
+    const textarea = document.getElementById('des');
+    const charCount = document.getElementById('charCount');
+    const maxChars = 100;
+
+    textarea.addEventListener('input', () => {
+        const remaining = maxChars - textarea.value.length;
+        charCount.textContent = `${remaining} characters remaining`;
+
+        // Optional: Change color when few characters left
+        if (remaining <= 20) {
+            charCount.classList.add('text-danger');
+        } else {
+            charCount.classList.remove('text-danger');
+        }
+    });
+
+</script>
